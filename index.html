@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday 💙</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #6CA6FF, #BBD6FF);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .container {
+      display: flex;
+      width: 100%;
+      height: 100%;
+    }
+
+    .side {
+      width: 20%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 25px;
+      padding: 15px;
+    }
+
+    /* Polaroid style */
+    .photo {
+      background: white;
+      padding: 10px 10px 20px 10px;
+      border-radius: 10px;
+      box-shadow: 0 15px 25px rgba(0,0,0,0.25);
+      transform: rotate(-5deg);
+      transition: 0.3s;
+      
+    }
+
+    .photo:nth-child(2n) {
+      transform: rotate(5deg);
+    }
+
+    .photo:hover {
+      transform: scale(1.1) rotate(0deg);
+    }
+
+    .photo img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .center {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .envelope {
+      width: 260px;
+      height: 170px;
+      background: white;
+      position: relative;
+      cursor: pointer;
+      border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      overflow: visible;
+    }
+
+    .flap {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: #6CA6FF;
+      clip-path: polygon(0 0, 100% 0, 50% 50%);
+      transition: transform 0.6s ease;
+      transform-origin: top;
+    }
+
+    .envelope.open .flap {
+      transform: rotateX(180deg);
+    }
+
+   .letter {
+  position: absolute;
+  width: 800px;
+  max-width: 90vw; /* prevents overflow on small screens */
+
+  background: #fff;
+  top: 50%;
+  left: 50%;
+
+  border-radius: 12px;
+  padding: 30px;
+  text-align: center;
+
+  opacity: 0;
+  transform: translate(-50%, -30%) scale(0.9);
+  transition: all 0.6s ease 0.3s;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.envelope.open .letter {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.1);
+  z-index: 10;
+}
+
+    .letter h2 {
+      color: #6CA6FF;
+      margin-bottom: 15px;
+      font-size: 24px;
+    }
+
+    .letter p {
+      font-size: 16px;
+      color: #444;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .side {
+        flex-direction: row;
+        width: 100%;
+        height: 20%;
+      }
+
+      .center {
+        height: 60%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="side">
+      <div class="photo"><img src="1.jpg" /></div>
+      <div class="photo"><img src="2.jpg" /></div>
+      <div class="photo"><img src="3.jpg" /></div>
+    </div>
+
+    <div class="center">
+      <div class="envelope" onclick="openEnvelope(this)">
+        <div class="flap"></div>
+        <div class="letter">
+          <h2>Happy Birthday 💙</h2>
+          <p>თორნიკეეე 🎉😎  გილოცავ დაბადების დღეს ჩემო საუკეთესოოო ❤️  
+
+გისურვებ ბევრ ბედნიერებას, ფულს, კაი მომენტებს და ისეთ წარმატებას რომ შენი ცხვირიც შოკში ჩავარდეს 👃  
+
+მადლობა რომ ხარ ასეთი მაგარი, მხიარული და ცოტა ცხვირიანი ტიპი 😆  
+სერიოზულად შენნაირი მეგობარი ყველას არ ჰყავს 🤍  
+
+მიყვარხარ ძაან, enjoy your day⭐️🌞გისურვებ სულ ბედნიერებას, ჯანმრთელობას და ისეთ წარმატებას, რომ შენი ცხვირიც ვეღარ გაწვდეს 😅
+იცი რო ყველაზე მაგარი მეგობარი ხარ და მიუხედავად იმისა რომ შენი ცხვირი ოთახში შენამდე შედის მაინც ყველაზე მეტად მიყვარხარ</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="photo"><img src="4.jpg" /></div>
+      <div class="photo"><img src="5.jpg" /></div>
+      <div class="photo"><img src="6.jpg" /></div>
+    </div>
+  </div>
+
+  <script>
+    function openEnvelope(el) {
+      el.classList.toggle('open');
+    }
+  </script>
+
+</body>
+</html>
